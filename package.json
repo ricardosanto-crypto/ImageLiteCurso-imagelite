@@ -9,9 +9,12 @@
     "debug": "node --inspect-brk -r ts-node/register src/main.ts"
   },
   "dependencies": {
+    "formik": "^2.4.9",
     "next": "16.2.1",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "yap": "^0.0.2",
+    "yup": "^1.7.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
