@@ -1,5 +1,6 @@
 'use client'
 
+
 interface TemplateProps {
     children: React.ReactNode;
     loading?: boolean;
@@ -20,6 +21,18 @@ export const Template: React.FC<TemplateProps> = ({ children, loading }: Templat
     )
 }
 
+interface RenderIfProps {
+    condition?: boolean;
+    children?: React.ReactNode;
+}
+
+export const RenderIf: React.FC<RenderIfProps> = ({condition = true, children}) => {
+    if(condition){
+        return children;
+    }
+
+    return false
+}
 
 const Loading: React.FC = () => {
     return (
