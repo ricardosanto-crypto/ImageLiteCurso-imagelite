@@ -1,9 +1,11 @@
-import { json } from 'node:stream/consumers';
 import { AccessToken, Credentials, User, UserSessionToken } from './users.resources'
-import jwt from 'jwt-decode'
+import { jwtDecode } from 'jwt-decode'
+import type { JwtPayload } from 'jwt-decode'
 
 class AuthService{
-    baseURL: string = process.env.NEXT_PUBLIC_API_URL + '/v1/users';
+    //baseURL: string = process.env.NEXT_PUBLIC_API_URL + '/v1/users';
+    baseURL: string = "http://localhost:8080/v1/users";
+
     static AUTH_PARAM: string = "_auth";
 
     async authenticate(credentials: Credentials) : Promise<AccessToken>{
@@ -14,7 +16,9 @@ class AuthService{
                 "Content-Type": "application/json"
             }
         });
-
+        
+        console.log("Response Auth.authenticate: ", response);
+        
         if(response.status == 401){
             throw new Error("User or password incorrect!");
         }
@@ -31,6 +35,8 @@ class AuthService{
             }
         });
 
+        console.log("REsponse Auth.save: ", response);
+
         if(response.status == 409){
             const responseError = await response.json();        
             throw new Error(responseError.error);
@@ -39,7 +45,7 @@ class AuthService{
 
     initSession(token: AccessToken){
         if(token.accessToken){
-            const decodeToken: any = jwt(token.accessToken);
+            const decodeToken = jwtDecode<JwtPayload & { name?: string }>(token.accessToken);
 
             //console.log("DECODED TOKEN: ", decodeToken);
 
