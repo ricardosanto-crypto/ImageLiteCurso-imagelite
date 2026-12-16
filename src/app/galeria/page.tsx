@@ -1,6 +1,6 @@
 'use client'
 
-import { Template, ImageCard } from "@/components";
+import { Template, ImageCard, Button, InputText, useNotification, AuthenticatedPage } from "@/components";
 import { Image } from '@/resources/image/image.resource';
 import { useImageService } from '@/resources';
 import { useState } from 'react';
@@ -84,30 +84,32 @@ export default function GaleriaPage() {
     }
 
     return (
-        <Template loading={loading}>
-            <section className="flex flex-col items-center justify-center my-5">
-                <div className="fles space-x-4">
-                    <input type="text"
-                        onChange={event => setQuery(event.target.value)}
-                        className="border px-3 py-2 rounded-1g text-gray-900" />
-                    <select className="border px-4 py-2 rounded-lg text-gray-900" onChange={event => setExtension(event.target.value)}>
-                        <option value="">Todos</option>
-                        <option value="jpg">JPG</option>
-                        <option value="jpeg">JPEG</option>
-                        <option value="png">PNG</option>
-                        <option value="gif">GIF</option>
-                        <option value="webp">WEBP</option>
-                    </select>
-                    <button className="bg-blue-500 text-white py-2 px-4 rounded-1g hover:bg-blue-300 cursor-pointer" onClick={searchImages}>Search</button>
-                    <button className="bg-yellow-500 text-white py-2 px-4 rounded-1g hover:bg-yellow-300 cursor-pointer">Add New</button>
-                </div>
-            </section>
-            <section className="grid grid-cols-3 gap-8">
-                {
-                    renderImageCards()
-                }
-            </section>
-        </Template>
+        <AuthenticatedPage>
+            <Template loading={loading}>
+                <section className="flex flex-col items-center justify-center my-5">
+                    <div className="fles space-x-4">
+                        <input type="text"
+                            onChange={event => setQuery(event.target.value)}
+                            className="border px-3 py-2 rounded-1g text-gray-900" />
+                        <select className="border px-4 py-2 rounded-lg text-gray-900" onChange={event => setExtension(event.target.value)}>
+                            <option value="">Todos</option>
+                            <option value="jpg">JPG</option>
+                            <option value="jpeg">JPEG</option>
+                            <option value="png">PNG</option>
+                            <option value="gif">GIF</option>
+                            <option value="webp">WEBP</option>
+                        </select>
+                        <button className="bg-blue-500 text-white py-2 px-4 rounded-1g hover:bg-blue-300 cursor-pointer" onClick={searchImages}>Search</button>
+                        <button className="bg-yellow-500 text-white py-2 px-4 rounded-1g hover:bg-yellow-300 cursor-pointer">Add New</button>
+                    </div>
+                </section>
+                <section className="grid grid-cols-3 gap-8">
+                    {
+                        renderImageCards()
+                    }
+                </section>
+            </Template>
+        </AuthenticatedPage>
     )
 
 }

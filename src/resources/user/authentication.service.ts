@@ -45,9 +45,10 @@ class AuthService{
 
     initSession(token: AccessToken){
         if(token.accessToken){
-            const decodeToken = jwtDecode<JwtPayload & { name?: string }>(token.accessToken);
+            //const decodeToken = jwtDecode<JwtPayload & { name?: string }>(token.accessToken);
+            const decodeToken: any = jwtDecode(token.accessToken);
 
-            //console.log("DECODED TOKEN: ", decodeToken);
+            console.log("DECODED TOKEN: ", decodeToken);
 
             const userSessionToken: UserSessionToken = {
                 accessToken: token.accessToken,
@@ -96,13 +97,15 @@ class AuthService{
         const expiration: number | undefined = userSession.expiration;
 
         if(expiration){
+                
             const expirationDateInMillis = expiration * 1000;
-
+            console.log("EXPIRATION DATE IN MILLIS: ", expirationDateInMillis);
+            
             if(new Date() < new Date(expirationDateInMillis)){
                 return true;
             }
             
-            //elimna tokens já vencidos para não aparecer o header com nome de outro usuário
+            //elimina tokens já vencidos para não aparecer o header com nome de outro usuário
             this.invalidateSession();             
         }
 
