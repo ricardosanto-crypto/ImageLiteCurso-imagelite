@@ -35,11 +35,14 @@ export default function Login(){
                 auth.initSession(accessToken);
 
                 //verificando se a sessão está válida
-                console.log("Sessão está válida", auth.isSessionValid());
-
+                //console.log("Sessão está válida", auth.isSessionValid());
+                console.log('antes do push', window.location.pathname);
+                
                 //levao usuário pra página de galeria
                 router.push("/galeria");
-            } catch(error: any){                
+
+                console.log('após do push', window.location.pathname);
+            } catch(error: any){
                 const message = error?.message;
                 notification.notify(message, "error");
             } 
@@ -123,8 +126,7 @@ export default function Login(){
                                     value={values.passwordMatch}
                                     onChange={handleChange}
                                 />
-                                
-                                
+                                <FieldError error={errors.passwordMatch}/>
                             </div>
                         </RenderIf>
 

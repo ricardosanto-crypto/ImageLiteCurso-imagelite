@@ -1,17 +1,19 @@
-import { ArrowFunction, PrimeiroComponent } from "../components/PrimeiroComponent";
+'use client'
+
+import { useAuth } from '@/resources'
+import LoginPage from './login/page'
+import GaleriaPage from './galeria/page'
+
 export default function Home() {
+
+  const auth  = useAuth();
+  const user = auth.getUserSession();
+
+  if(!auth){
+    return <LoginPage/>
+  }
+
   return (
-    <div>
-      <PrimeiroComponent 
-        mensagem="Olá, esta mensagem estou passando como parâmetro." 
-        mensagemDoBotao="Esta é a mensagem do botão"/>
-
-      <PrimeiroComponent 
-        mensagem="Sou outro componente." 
-        mensagemDoBotao="Clicaram em mim."/>
-
-      <ArrowFunction />
-    </div>
-
+    <GaleriaPage/>
   )
 }

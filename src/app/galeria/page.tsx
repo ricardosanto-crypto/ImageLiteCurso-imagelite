@@ -4,6 +4,7 @@ import { Template, ImageCard, Button, InputText, useNotification, AuthenticatedP
 import { Image } from '@/resources/image/image.resource';
 import { useImageService } from '@/resources';
 import { useState } from 'react';
+import Link from 'next/link';
 
 export default function GaleriaPage() {
 
@@ -49,6 +50,7 @@ export default function GaleriaPage() {
     )*/
 
     const useService = useImageService();
+    const notification = useNotification();    
     const [images, setImages] = useState<Image[]>([])
     const [query, setQuery] = useState<string>('');
     const [extension, setExtension] = useState<string>('');
@@ -61,7 +63,11 @@ export default function GaleriaPage() {
         const result = await useService.buscar(query, extension);
         setImages(result);
         setLoading(false);
-        //console.table(result);
+        console.table(result);
+
+        if (!result.length){
+            notification.notify('No results fount!', 'warning')
+        }
     }
 
     function renderImageCard(image: Image) {
@@ -99,8 +105,10 @@ export default function GaleriaPage() {
                             <option value="gif">GIF</option>
                             <option value="webp">WEBP</option>
                         </select>
-                        <button className="bg-blue-500 text-white py-2 px-4 rounded-1g hover:bg-blue-300 cursor-pointer" onClick={searchImages}>Search</button>
-                        <button className="bg-yellow-500 text-white py-2 px-4 rounded-1g hover:bg-yellow-300 cursor-pointer">Add New</button>
+                        <Button onClick={searchImages} style={"bg-blue-500 hover:bg-blue-300"} label='Search'/>
+                        <Link href={"/formulario"}>
+                            <Button style={"bg-yellow-500 hover:bg-yellow-300"} label='Add New'/>
+                        </Link>
                     </div>
                 </section>
                 <section className="grid grid-cols-3 gap-8">
